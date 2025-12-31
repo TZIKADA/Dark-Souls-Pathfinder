@@ -1,26 +1,43 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html>
         <head>
                 <meta charset="UTF-8">
 		<meta name="viewpoint" content="width=device-width,initial-scale=1.0">
                 
-                <link rel="stylesheet" href="css/style.css">
-                <link rel="icon" type="image/x-icon" href="images/title_icon.png">
+                <link rel="stylesheet" href="css/index.css">
+                <link rel="icon" type="image/x-icon" href="images/icons/title_icon.png">
                 
+                <script src="js/title/buttons.js" defer></script>
+
                 <title>Dark Souls Navigator</title>
+
+
         </head>
 
         <body>
-                <div class="main-button">
-                        <h1>Path Finder</h1>
-                </div>
-
-                <div class="main-button">
+                <button type="button"
+                        class="main-button"
+                        id="pathfinder"
+                        data-url="pathfinder.html">
+                        <h1>Where do I go?</h1>
+                </button>
+                
+                <button type="button"
+                        class="main-button"
+                        id="whereami"
+                        data-url="whereami.html">
                         <h1>Where Am I?</h1>
-                </div>
+                </button>
 
-                <div class="main-button">
+                <button type="button"
+                        class="main-button"
+                        id="ldguesser"
+                        data-url="ldguesser.html">
                         <h1>LordranGuesser</h1>
-                </div>
+                </button>
+
+                <div class="bg-layer" id="whereami-bg"></div>
+                <div class="bg-layer" id="pathfinder-bg"></div>
+                <div class="bg-layer" id="ldguesser-bg"></div>
         </body>
 </html> 
