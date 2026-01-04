@@ -1,0 +1,18 @@
+@font-face {
+        font-family: 'DSF';
+        src: url(../fonts/Dark-Souls-Font/OptimusPrinceps.ttf);
+}
+
+body {
+        background-color: black;
+
+        margin: 0;
+        
+        display: flex;
+}
+
+h2 {
+        font-size: 3vw;
+        font-family: "DSF";
+        text-shadow: 0 0 12px chocolate, 0 0 5px chocolate;
+}

@@ -1,0 +1,31 @@
+@import url("global.css");
+
+body {
+        flex-direction: row;
+        justify-content: space-between;
+        
+        min-height: 100vh;
+}
+
+div {
+        overflow: hidden auto;
+}
+
+.settings {
+        width: 50vw;
+        height: 100vh;
+
+}
+
+.hidden-checkbox {
+        display: none;
+}
+
+.category {
+        width: 90%;
+        height: 30%;
+}
+
+.stylized-checkbox img{
+        width: 45%;
+}
