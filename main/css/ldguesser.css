@@ -1,0 +1,40 @@
+@import url("global.css");
+
+body {
+        align-items: center;
+        flex-direction: column;
+        justify-content: space-evenly;
+        
+        height: 100%;
+
+        background-image: url(../images/locations/kiln-of-the-first-flame.png);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        
+        overflow: hidden;
+}
+
+.button {
+        width: 50%;
+        height: 25%;
+        border: 15px outset gold;
+        
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        
+        color: gold;
+        background-color: black;
+
+        font-size: 3vw;
+        font-family: "DSF";
+
+        transition: text-shadow 0.6s;
+
+        &:hover {
+                opacity: 1;
+                text-shadow: 0 0 6px chocolate, 0 0 12px chocolate, 0 0 24px chocolate;
+        }
+}
+

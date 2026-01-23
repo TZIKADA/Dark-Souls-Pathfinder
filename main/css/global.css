@@ -3,6 +3,10 @@
         src: url(../fonts/Dark-Souls-Font/OptimusPrinceps.ttf);
 }
 
+html {
+        height: 100%;
+}
+
 body {
         background-color: black;
 
@@ -23,6 +27,7 @@ h1, h2, label {
                 + .footer-btn {
                         background-color: dimgray;
                         content: url("../images/icons/point-down.png");
+                        background-color: black;
                         border: inset black;
                 
                         + .footer {
@@ -57,11 +62,13 @@ h1, h2, label {
         justify-content: center;
         align-items: center;
 
+        color: gold;
+
         height: 9%;
         width: 100%;
         
         border: inset black;
-        background-color: dimgray;
+        background-color: black;
         transition: transform 1s;
         
         transform: translateY(100%);
