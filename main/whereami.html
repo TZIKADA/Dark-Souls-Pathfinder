@@ -4,17 +4,83 @@
                 <meta charset="UTF-8">
 		<meta name="viewpoint" content="width=device-width,initial-scale=1.0">
                 
-                <link rel="stylesheet" href="css/ldguesser.css">
-                <link rel="icon" type="image/x-icon" href="images/title_icon.png">
+                <link rel="stylesheet" href="css/whereami.css">
+                <link rel="icon" type="image/x-icon" href="images/icons/soapstone.png">
                 
-                <script src="js/title/buttons.js" defer></script>
-
                 <title>Dark Souls Navigator</title>
-
-
         </head>
 
         <body>
+                <div class="header">
+                </div>
 
+                <form id="form">
+                        <h1>What colors surround you?</h1>
+                        <div class="section" id="colors">
+                                <input type="color" name="color" class="selector" id="color1">
+                                <input type="color" name="color" class="selector" id="color2">
+                                <input type="color" name="color" class="selector" id="color3">
+                        </div>
+
+                        <h1>How hot are your surroundings?</h1>
+                        <div class="section" id="temperature">
+                                <input type="radio" name="temperature" class="checkbox" id="cold">
+                                <label for="cold" class="selector">Cold</label>
+                                
+                                <input type="radio" name="temperature" class="checkbox" id="room" checked>
+                                <label for="room" class="selector">Average</label>
+
+                                <input type="radio" name="temperature" class="checkbox" id="hot">
+                                <label for="hot" class="selector">Hot</label>
+                        </div>
+                        
+                        <h1>What enemies do you see around you?</h1>
+                        <div class="section" id="enemies">
+                                <input type="checkbox" name="enemy" class="checkbox" id="undead">
+                                <label for="undead" class="selector">Undead</label>
+
+                                <input type="checkbox" name="enemy" class="checkbox" id="knights">
+                                <label for="knights" class="selector">Knights</label>
+
+                                <input type="checkbox" name="enemy" class="checkbox" id="slimes">
+                                <label for="slimes" class="selector">Slimes</label>
+
+                                <input type="checkbox" name="enemy" class="checkbox" id="lizards">
+                                <label for="lizards" class="selector">Lizards</label>
+:
+                                <input type="checkbox" name="enemy" class="checkbox" id="snakes">
+                                <label for="snakes" class="selector">Snakes</label>
+
+                                <input type="checkbox" name="enemy" class="checkbox" id="plants">
+                                <label for="plants" class="selector">Plants</label>
+
+                                <input type="checkbox" name="enemy" class="checkbox" id="demons">
+                                <label for="demons" class="selector">Demons</label>
+                                
+                                <input type="checkbox" name="enemy" class="checkbox" id="bugs">
+                                <label for="bugs" class="selector">bugs</label>
+
+                                <input type="checkbox" name="enemy" class="checkbox" id="Dragons">
+                                <label for="Dragons" class="selector">Dragons</label>
+                        </div>
+                        <br><br><br><br> 
+                        <div class="section" id="submission">
+                                <input type="reset" value="Reset" class="button" id="reset">
+                                <input type="submit" value="Find Me" class="button" id="submit">
+                        </div>
+                </form>
+
+                <input type="checkbox" id="footer-toggle">
+                <label for="footer-toggle" class="footer-btn"></label>
+                <footer class="footer">
+                        <div class="footer-links">
+                                <a href="#">About</a>
+                                <a href="#">Contact</a>
+                                <a href="#">Privacy Policy</a>
+                                <a href="#">Terms of Service</a>
+                        </div>
+
+                        <p class="footer-text">&copy; 2026 Dan Krumkop. All rights reserved.</p>
+                </footer>
         </body>
 </html> 

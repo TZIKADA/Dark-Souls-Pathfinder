@@ -5,14 +5,19 @@ body {
         flex-direction: column;
         justify-content: space-evenly;
         
-        min-height: 100vh;
+        height: 100%;
         
         overflow: hidden;
 }
 
-.main-button {
-        width: 100vw;
-        height: 35vh;
+h2 {
+        font-size: 3vw;
+        text-shadow: 0 0 12px chocolate, 0 0 5px chocolate;
+}
+
+.button {
+        width: 100%;
+        height: 35%;
         padding: 20px;
         border: 0px;
         
@@ -23,19 +28,21 @@ body {
         background-color: transparent;
         color: white;
         opacity: 0;
-        transition: opacity 0.5s;
 
         font-size: 3vw;
         font-family: "DSF";
-        text-shadow: 0 0 12px chocolate, 0 0 5px chocolate;
-}
-.main-button:hover {
-        opacity: 1;
-}
-.main-button:hover ~ #default-bg {
-        opacity: 0;
-}
 
+        transition: opacity 0.2s, text-shadow 0.6s;
+
+        &:hover {
+                opacity: 1;
+                text-shadow: 0 0 6px chocolate, 0 0 12px chocolate, 0 0 24px chocolate;
+
+                ~ #default-bg {
+                        opacity: 0;
+                }
+        }
+}
 
 .bg-layer {
         position: fixed;
@@ -53,13 +60,13 @@ body {
         opacity: 0;
         transition: opacity 0.5s;
 }
-#whereami:hover ~ #whereami-bg{
+#whereami-btn:hover ~ #whereami-bg{
         opacity: 1;
 }
-#pathfinder:hover ~ #pathfinder-bg {
+#pathfinder-btn:hover ~ #pathfinder-bg {
         opacity: 1;
 }
-#ldguesser:hover ~ #ldguesser-bg {
+#ldguesser-btn:hover ~ #ldguesser-bg {
         opacity: 1;
 }
 
@@ -70,15 +77,12 @@ body {
         
         opacity: 1;
 }
-
 #whereami-bg {
         background-image: url("../images/locations/blight-town.png");
 }
-
 #pathfinder-bg {
         background-image: url("../images/locations/firelink-shrine.png");
 }
-
 #ldguesser-bg {
         background-image: url("../images/locations/ash-lake.png");
 }

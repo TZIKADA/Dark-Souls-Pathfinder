@@ -11,8 +11,65 @@ body {
         display: flex;
 }
 
-h2 {
-        font-size: 3vw;
+h1, h2, label {
         font-family: "DSF";
-        text-shadow: 0 0 12px chocolate, 0 0 5px chocolate;
+}
+
+.header {
+}
+#footer-toggle {
+        display: none;
+        &:checked {
+                + .footer-btn {
+                        background-color: dimgray;
+                        content: url("../images/icons/point-down.png");
+                        border: inset black;
+                
+                        + .footer {
+                                transform: translateY(0%);
+                        }
+                }
+        }
+}
+.footer-btn {
+        display: inline-block;
+        
+        position: fixed;
+        bottom: 0%;
+        right: 0%;
+        height: 9%;
+
+        border: outset black;
+        background-color: darkgray;
+        content: url("../images/icons/point-up.png");
+
+        transition: bottom 1s;
+
+        z-index: 1001;
+}
+
+.footer {
+        position: fixed;
+        bottom: 0%;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        height: 9%;
+        width: 100%;
+        
+        border: inset black;
+        background-color: dimgray;
+        transition: transform 1s;
+        
+        transform: translateY(100%);
+
+        z-index: 1000;
+}
+.footer-links {
+        display: flex;
+        width: 30%;
+        justify-content: space-between;
 }
