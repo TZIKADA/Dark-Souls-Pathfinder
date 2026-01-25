@@ -73,6 +73,11 @@ h2 {
         font-family: "DSF";
         text-shadow: 0 0 5px black;
 
+        @media (max-width: 750px) {
+                width: 100%;
+                font-size: 4vw;
+        }
+
         &:hover {
                 background-color: sienna;
         }
@@ -81,10 +86,12 @@ h2 {
 .checkbox {
         display: none;
 
-        
-
         &:checked + .selector {
                 border: 4px solid darkred;
+                @media (max-width: 750px) {
+                        width: 42%;
+                        border: 1px solid darkred;
+                }
         }
 }
 
@@ -98,6 +105,11 @@ h2 {
         margin: 1%;
         border-radius: 30%;
         border: 4px solid darkgoldenrod;
+
+        @media (max-width: 750px) {
+                width: 42%;
+                border: 1px solid darkgoldenrod;
+        }
 
         &:hover {
                 box-shadow:
