@@ -2,12 +2,12 @@
 
 body {
         justify-content: center;
-        
+
         background-image: linear-gradient(rgba(50, 50, 50, 0.8)),
                 url(../images/backgrounds/gray-leather-texture-642860637.jpg);
-        background-size: cover; 
+        background-size: cover;
         background-attachment: fixed;
-        
+
         padding: 2%;
 }
 
@@ -57,10 +57,10 @@ h1 {
 .checkbox {
         display: none;
 
-        
+
         &:checked + .selector {
                 background-color: sienna;
-                
+
                 border: 4px inset darkgoldenrod;
 
                 color: black;
@@ -71,13 +71,13 @@ h1 {
 .selector {
         width: 30%;
         margin: 1%;
-        
+
         text-align: center;
-        
+
         background-color: darkslategray;
         border: 4px outset darkgoldenrod;
         font-size: 2vw;
-        
+
         @media (max-width: 750px) {
                 width: 95%;
                 font-size: 6vw;
@@ -107,7 +107,7 @@ h1 {
                 width: 95%;
                 font-size: 6vw;
         }
-        
+
         &:hover {
                 box-shadow:
                         0 0 5px darkgoldenrod,
@@ -121,4 +121,3 @@ h1 {
 #reset {
         background-color: firebrick;
 }
-

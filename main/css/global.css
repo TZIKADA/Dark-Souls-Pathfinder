@@ -11,7 +11,7 @@ body {
         background-color: black;
 
         margin: 0;
-        
+
         display: flex;
 }
 
@@ -29,7 +29,7 @@ h1, h2, label {
                         content: url("../images/icons/point-down.png");
                         background-color: black;
                         border: inset black;
-                
+
                         + .footer {
                                 transform: translateY(0%);
                         }
@@ -38,7 +38,7 @@ h1, h2, label {
 }
 .footer-btn {
         display: inline-block;
-        
+
         position: fixed;
         bottom: 0%;
         right: 0%;
@@ -68,15 +68,15 @@ h1, h2, label {
 
         height: 9%;
         width: 95%;
-        
+
         border: inset black;
         background-color: black;
         transition: transform 1s;
-        
+
         transform: translateY(100%);
 
         z-index: 1000;
-        
+
         @media (max-width: 750px) {
                 font-size: 3vw;
         }
