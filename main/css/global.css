@@ -1,89 +1,91 @@
 @font-face {
-        font-family: 'DSF';
-        src: url(../fonts/Dark-Souls-Font/OptimusPrinceps.ttf);
+    font-family: "DSF";
+    src: url(../fonts/Dark-Souls-Font/OptimusPrinceps.ttf);
 }
 
 html {
-        height: 100%;
+    height: 100%;
 }
 
 body {
-        background-color: black;
+    background-color: black;
 
-        margin: 0;
+    margin: 0;
 
-        display: flex;
+    display: flex;
 }
 
-h1, h2, label {
-        font-family: "DSF";
+h1,
+h2,
+label {
+    font-family: "DSF";
 }
 
 .header {
 }
 #footer-toggle {
-        display: none;
-        &:checked {
-                + .footer-btn {
-                        background-color: dimgray;
-                        content: url("../images/icons/point-down.png");
-                        background-color: black;
-                        border: inset black;
+    display: none;
+    &:checked {
+        + .footer-btn {
+            background-color: dimgray;
+            content: url("../images/icons/point-down.png");
+            background-color: black;
+            border: inset black;
 
-                        + .footer {
-                                transform: translateY(0%);
-                        }
-                }
+            + .footer {
+                transform: translateY(0%);
+            }
         }
+    }
 }
 .footer-btn {
-        display: inline-block;
+    display: inline-block;
 
-        position: fixed;
-        bottom: 0%;
-        right: 0%;
-        height: 9%;
+    position: fixed;
+    bottom: 0%;
+    right: 0%;
+    height: 9%;
 
-        border: outset black;
-        background-color: darkgray;
-        content: url("../images/icons/point-up.png");
+    border: outset black;
+    background-color: darkgray;
+    content: url("../images/icons/point-up.png");
 
-        transition: bottom 1s;
+    transition: bottom 1s;
 
-        z-index: 1001;
+    z-index: 1001;
 }
 
 .footer {
-        position: fixed;
-        bottom: 0%;
-        left: 0%;
+    position: fixed;
+    bottom: 0%;
+    left: 0%;
 
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 
-        color: gold;
-        font-size: 1vw;
+    color: gold;
+    font-size: 1vw;
 
-        height: 9%;
-        width: 95%;
+    height: 9%;
+    width: 95%;
 
-        border: inset black;
-        background-color: black;
-        transition: transform 1s;
+    border: inset black;
+    background-color: black;
+    transition: transform 1s;
 
-        transform: translateY(100%);
+    transform: translateY(100%);
 
-        z-index: 1000;
+    z-index: 1000;
 
-        @media (max-width: 750px) {
-                font-size: 3vw;
-        }
+    @media (max-width: 750px) {
+        font-size: 3vw;
+    }
 }
 .footer-links {
-        display: flex;
-        width: 80%;
-        justify-content: space-around;
-        align-content: center;
+    display: flex;
+    width: 80%;
+    justify-content: space-around;
+    align-content: center;
 }

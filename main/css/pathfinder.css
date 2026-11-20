@@ -1,263 +1,267 @@
 @import url("global.css");
 
 body {
-        overflow: hidden;
+    overflow: hidden;
 }
 
 h2 {
-        font-size: 3vw;
-        text-shadow: 0 0 12px chocolate, 0 0 5px chocolate;
+    font-size: 3vw;
+    text-shadow:
+        0 0 12px chocolate,
+        0 0 5px chocolate;
 }
 
 .settings {
-        position: absolute;
-        display: flex;
-        flex-wrap: wrap;
+    position: absolute;
+    display: flex;
+    flex-wrap: wrap;
 
-        background-image: linear-gradient(rgba(0, 0, 0, 0.7)),
-                url(../images/backgrounds/gray-leather-texture-642860637.jpg);
-        background-size: cover;
-        background-attachment: fixed;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.7)),
+        url(../images/backgrounds/gray-leather-texture-642860637.jpg);
+    background-size: cover;
+    background-attachment: fixed;
 
-        height: 100%;
-        width: 40%;
-
+    height: 100%;
+    width: 40%;
 }
 
 .category {
-        overflow: auto;
+    overflow: auto;
 
-        display: none;
-        height: 94%;
-        width: 100%;
+    display: none;
+    height: 94%;
+    width: 100%;
 
-        order: 99;
+    order: 99;
 
-        scroll-behavior: smooth;
-        transform: translateZ(0);
+    scroll-behavior: smooth;
+    transform: translateZ(0);
 }
 
 .radio {
-        position: absolute;
-        display: none;
+    position: absolute;
+    display: none;
 
-        &:checked {
-                + .tab {
-                        background-color: sienna;
-                        color: black;
-                        text-shadow: 0 0 20px gold, 0 0 5px chocolate;
+    &:checked {
+        + .tab {
+            background-color: sienna;
+            color: black;
+            text-shadow:
+                0 0 20px gold,
+                0 0 5px chocolate;
 
-                        border-style: inset none inset none;
+            border-style: inset none inset none;
 
-                        + .category {
-                                display: block;
-                        }
-                }
+            + .category {
+                display: block;
+            }
         }
+    }
 }
 
 .tab {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 5%;
-        width: 33.33%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 5%;
+    width: 33.33%;
 
-        background-color: dimgray;
-        color: gray;
+    background-color: dimgray;
+    color: gray;
 
-        border: 0.5vh black;
-        border-style: outset none outset none;
+    border: 0.5vh black;
+    border-style: outset none outset none;
 
-        font-size: 2vw;
-        font-family: "DSF";
-        text-shadow: 0 0 5px black;
+    font-size: 2vw;
+    font-family: "DSF";
+    text-shadow: 0 0 5px black;
 
-        @media (max-width: 750px) {
-                width: 100%;
-                font-size: 4vw;
-        }
+    @media (max-width: 750px) {
+        width: 100%;
+        font-size: 4vw;
+    }
 
-        &:hover {
-                background-color: sienna;
-        }
+    &:hover {
+        background-color: sienna;
+    }
 }
 
 .checkbox {
-        display: none;
+    display: none;
 
-        &:checked + .selector {
-                border: 4px solid darkred;
-                @media (max-width: 750px) {
-                        width: 42%;
-                        border: 1px solid darkred;
-                }
+    &:checked + .selector {
+        border: 4px solid darkred;
+        @media (max-width: 750px) {
+            width: 42%;
+            border: 1px solid darkred;
         }
+    }
 }
 
 .selector {
-        width: 21.5%;
-        aspect-ratio: 1 / 1;
+    width: 21.5%;
+    aspect-ratio: 1 / 1;
 
-        object-fit: cover;
-        object-position: center;
+    object-fit: cover;
+    object-position: center;
 
-        margin: 1%;
-        border-radius: 30%;
-        border: 4px solid darkgoldenrod;
+    margin: 1%;
+    border-radius: 30%;
+    border: 4px solid darkgoldenrod;
 
-        @media (max-width: 750px) {
-                width: 42%;
-                border: 1px solid darkgoldenrod;
-        }
+    @media (max-width: 750px) {
+        width: 42%;
+        border: 1px solid darkgoldenrod;
+    }
 
-        &:hover {
-                box-shadow:
-                0 0 5px orangered,
-                0 0 20px orangered;
-        }
+    &:hover {
+        box-shadow:
+            0 0 5px orangered,
+            0 0 20px orangered;
+    }
 }
 
 #asylum-demon {
-        + .selector {
-                content: url("../images/bosses/asylum-demon.jpg");
-        }
+    + .selector {
+        content: url("../images/bosses/asylum-demon.jpg");
+    }
 }
-#bell-gargoyle{
-        + .selector {
-                content: url("../images/bosses/bell-gargoyle.jpg");
-        }
+#bell-gargoyle {
+    + .selector {
+        content: url("../images/bosses/bell-gargoyle.jpg");
+    }
 }
-#capra-demon{
-        + .selector {
-                content: url("../images/bosses/capra-demon.jpg");
-        }
+#capra-demon {
+    + .selector {
+        content: url("../images/bosses/capra-demon.jpg");
+    }
 }
-#ceaseless-discharge{
-        + .selector {
-                content: url("../images/bosses/ceaseless-discharge.jpg");
-        }
+#ceaseless-discharge {
+    + .selector {
+        content: url("../images/bosses/ceaseless-discharge.jpg");
+    }
 }
-#centipede-demon{
-        + .selector {
-                content: url("../images/bosses/centipede-demon.jpg");
-        }
+#centipede-demon {
+    + .selector {
+        content: url("../images/bosses/centipede-demon.jpg");
+    }
 }
-#chaos-witch-quelaag{
-        + .selector {
-                content: url("../images/bosses/chaos-witch-quelaag.jpg");
-        }
+#chaos-witch-quelaag {
+    + .selector {
+        content: url("../images/bosses/chaos-witch-quelaag.jpg");
+    }
 
-        &:checked + .selector {
-                content: url("../images/bosses/chaos-witch-quelaag-alt.jpg");
-        }
+    &:checked + .selector {
+        content: url("../images/bosses/chaos-witch-quelaag-alt.jpg");
+    }
 }
-#crossbreed-priscilla{
-        + .selector {
-                content: url("../images/bosses/crossbreed-priscilla.jpg");
-        }
+#crossbreed-priscilla {
+    + .selector {
+        content: url("../images/bosses/crossbreed-priscilla.jpg");
+    }
 
-        &:checked + .selector {
-                content: url("../images/bosses/crossbreed-priscilla-alt.jpg");
-        }
+    &:checked + .selector {
+        content: url("../images/bosses/crossbreed-priscilla-alt.jpg");
+    }
 }
-#dark-sun-gwyndolin{
-        + .selector {
-                content: url("../images/bosses/dark-sun-gwyndolin.jpg");
-        }
+#dark-sun-gwyndolin {
+    + .selector {
+        content: url("../images/bosses/dark-sun-gwyndolin.jpg");
+    }
 }
-#demon-firesage{
-        + .selector {
-                content: url("../images/bosses/demon-firesage.jpg");
-        }
+#demon-firesage {
+    + .selector {
+        content: url("../images/bosses/demon-firesage.jpg");
+    }
 }
-#four-kings{
-        + .selector {
-                content: url("../images/bosses/four-kings.jpg");
-        }
+#four-kings {
+    + .selector {
+        content: url("../images/bosses/four-kings.jpg");
+    }
 }
-#gaping-dragon{
-        + .selector {
-                content: url("../images/bosses/gaping-dragon.jpg");
-        }
+#gaping-dragon {
+    + .selector {
+        content: url("../images/bosses/gaping-dragon.jpg");
+    }
 }
-#great-grey-wolf-sif{
-        + .selector {
-                content: url("../images/bosses/great-grey-wolf-sif.jpg");
-        }
+#great-grey-wolf-sif {
+    + .selector {
+        content: url("../images/bosses/great-grey-wolf-sif.jpg");
+    }
 
-        &:checked + .selector {
-                content: url("../images/bosses/great-grey-wolf-sif-alt.jpg");
-        }
+    &:checked + .selector {
+        content: url("../images/bosses/great-grey-wolf-sif-alt.jpg");
+    }
 }
-#gwyn-lord-of-cinder{
-        + .selector {
-                content: url("../images/bosses/gwyn-lord-of-cinder.jpg");
-        }
+#gwyn-lord-of-cinder {
+    + .selector {
+        content: url("../images/bosses/gwyn-lord-of-cinder.jpg");
+    }
 
-        &:checked + .selector {
-                content: url("../images/bosses/gwyn-lord-of-cinder-alt.jpg");
-        }
+    &:checked + .selector {
+        content: url("../images/bosses/gwyn-lord-of-cinder-alt.jpg");
+    }
 }
-#iron-golem{
-        + .selector {
-                content: url("../images/bosses/iron-golem.jpg");
-        }
+#iron-golem {
+    + .selector {
+        content: url("../images/bosses/iron-golem.jpg");
+    }
 }
-#moonlight-butterfly{
-        + .selector {
-                content: url("../images/bosses/moonlight-butterfly.jpg");
-        }
+#moonlight-butterfly {
+    + .selector {
+        content: url("../images/bosses/moonlight-butterfly.jpg");
+    }
 }
 #nito {
-        + .selector {
-                content: url("../images/bosses/nito.jpg");
-        }
+    + .selector {
+        content: url("../images/bosses/nito.jpg");
+    }
 
-        &:checked + .selector {
-                content: url("../images/bosses/nito-alt.jpg");
-        }
+    &:checked + .selector {
+        content: url("../images/bosses/nito-alt.jpg");
+    }
 }
-#ornstein-and-smough{
-        + .selector {
-                content: url("../images/bosses/ornstein-and-smough.jpg");
-        }
+#ornstein-and-smough {
+    + .selector {
+        content: url("../images/bosses/ornstein-and-smough.jpg");
+    }
 }
-#pinwheel{
-        + .selector {
-                content: url("../images/bosses/pinwheel.jpg");
-        }
+#pinwheel {
+    + .selector {
+        content: url("../images/bosses/pinwheel.jpg");
+    }
 }
-#seath-the-scaleless{
-        + .selector {
-                content: url("../images/bosses/seath-the-scaleless.jpg");
-        }
+#seath-the-scaleless {
+    + .selector {
+        content: url("../images/bosses/seath-the-scaleless.jpg");
+    }
 
-        &:checked + .selector {
-                content: url("../images/bosses/seath-the-scaleless-alt.jpg");
-        }
+    &:checked + .selector {
+        content: url("../images/bosses/seath-the-scaleless-alt.jpg");
+    }
 }
-#taurus-demon{
-        + .selector {
-                content: url("../images/bosses/taurus-demon.jpg");
-        }
+#taurus-demon {
+    + .selector {
+        content: url("../images/bosses/taurus-demon.jpg");
+    }
 }
-#the-bed-of-chaos{
-        + .selector {
-                content: url("../images/bosses/the-bed-of-chaos.jpg");
-        }
+#the-bed-of-chaos {
+    + .selector {
+        content: url("../images/bosses/the-bed-of-chaos.jpg");
+    }
 
-        &:checked + .selector {
-                content:  url("../images/bosses/the-bed-of-chaos-alt.jpg");
-        }
+    &:checked + .selector {
+        content: url("../images/bosses/the-bed-of-chaos-alt.jpg");
+    }
 }
 
 .navigator {
-        position: absolute;
-        right: 0;
-        top: 0;
-        width: 60%;
-        height: 100%;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 60%;
+    height: 100%;
 
-        overflow: auto;
+    overflow: auto;
 }
