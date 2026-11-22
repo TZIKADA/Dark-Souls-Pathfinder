@@ -54,16 +54,19 @@ const entitiesByRegion = {
             name: "Taurus Demon",
             type: "boss",
             description: "The first real boss.",
+            imageUrl: "images/bosses/taurus-demon.jpg",
         },
         {
             name: "Bell Gargoyle",
             type: "boss",
             description: "Guards the first Bell of Awakening.",
+            imageUrl: "images/bosses/bell-gargoyle.jp",
         },
         {
             name: "Capra Demon",
             type: "boss",
             description: "Guards the Key to the Depths.",
+            imageUrl: "images/bosses/capra-demon.jpg",
         },
     ],
     Blighttown: [
@@ -71,6 +74,7 @@ const entitiesByRegion = {
             name: "Chaos Witch Quelaag",
             type: "boss",
             description: "Guards the second Bell.",
+            imageUrl: "images/bosses/chaos-witch-quelaag.jpg",
         },
     ],
     "Lost Izalith": [
@@ -78,11 +82,13 @@ const entitiesByRegion = {
             name: "Ceaseless Discharge",
             type: "boss",
             description: "A sorrowful giant.",
+            imageUrl: "images/bosses/ceaseless-discharge.jpg",
         },
         {
             name: "The Bed of Chaos",
             type: "boss",
             description: "Source of all demons.",
+            imageUrl: "images/bosses/the-bed-of-chaos.jpg",
         },
     ],
     "Sen's Fortress": [
@@ -90,6 +96,7 @@ const entitiesByRegion = {
             name: "Iron Golem",
             type: "boss",
             description: "Gatekeeper of Anor Londo.",
+            imageUrl: "images/bosses/iron-golem.jpg",
         },
     ],
     "Anor Londo": [
@@ -97,11 +104,13 @@ const entitiesByRegion = {
             name: "Ornstein and Smough",
             type: "boss",
             description: "Brutal duo fight.",
+            imageUrl: "images/bosses/ornstein-and-smough.jpg",
         },
         {
             name: "Dark Sun Gwyndolin",
             type: "boss",
             description: "An optional illusion boss.",
+            imageUrl: "images/bosses/dark-sun-gwyndolin.jpg",
         },
     ],
 };
