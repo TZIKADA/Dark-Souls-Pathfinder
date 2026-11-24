@@ -38,7 +38,7 @@ export default function LordranGuesser() {
 
         if (correct) {
             const newScore =
-                score + Math.max(100 - nextGuesses.length * 15, 10);
+                score + Math.max(115 - nextGuesses.length * 15, 10);
             setScore(newScore);
             setStatus("done");
             api.post("/sessions", {
