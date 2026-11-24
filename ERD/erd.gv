@@ -1,0 +1,91 @@
+digraph ERD {
+  rankdir=TB;
+  splines=ortho;
+  node [shape=plaintext, fontname="Helvetica,Arial,sans-serif", fontsize=11];
+  edge [fontname="Helvetica,Arial,sans-serif", fontsize=10];
+
+  users [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="4">
+      <tr><td bgcolor="#2c3e50" align="center"><font color="#ffffff"><b>users</b></font></td></tr>
+      <tr><td align="left">_id : ObjectId (PK)</td></tr>
+      <tr><td align="left">username : String [unique]</td></tr>
+      <tr><td align="left">email : String [unique]</td></tr>
+      <tr><td align="left">password : String [hashed (bcrypt)]</td></tr>
+      <tr><td align="left">role : String ['user' | 'admin']</td></tr>
+      <tr><td align="left">createdAt : Date</td></tr>
+    </table>
+  >];
+
+  progress [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="4">
+      <tr><td bgcolor="#2c3e50" align="center"><font color="#ffffff"><b>progress</b></font></td></tr>
+      <tr><td align="left">_id : ObjectId (PK)</td></tr>
+      <tr><td align="left">userId : ObjectId (FK)</td></tr>
+      <tr><td align="left">entityId : ObjectId (FK)</td></tr>
+      <tr><td align="left">status : String</td></tr>
+      <tr><td align="left">notes : String</td></tr>
+      <tr><td align="left">updatedAt : Date</td></tr>
+    </table>
+  >];
+
+  comments [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="4">
+      <tr><td bgcolor="#2c3e50" align="center"><font color="#ffffff"><b>comments</b></font></td></tr>
+      <tr><td align="left">_id : ObjectId (PK)</td></tr>
+      <tr><td align="left">userId : ObjectId (FK)</td></tr>
+      <tr><td align="left">entityId : ObjectId (FK)</td></tr>
+      <tr><td align="left">text : String</td></tr>
+      <tr><td align="left">rating : Number</td></tr>
+      <tr><td align="left">createdAt : Date</td></tr>
+    </table>
+  >];
+
+  entities [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="4">
+      <tr><td bgcolor="#2c3e50" align="center"><font color="#ffffff"><b>entities</b></font></td></tr>
+      <tr><td align="left">_id : ObjectId (PK)</td></tr>
+      <tr><td align="left">name : String</td></tr>
+      <tr><td align="left">type : String ['boss' | 'shortcut' | 'key_item']</td></tr>
+      <tr><td align="left">regionId : ObjectId (FK -&gt; regions)</td></tr>
+      <tr><td align="left">description : String</td></tr>
+      <tr><td align="left">imageUrl : String</td></tr>
+      <tr><td align="left">requiredFor : [ObjectId] (FK -&gt; entities)</td></tr>
+    </table>
+  >];
+
+  regions [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="4">
+      <tr><td bgcolor="#2c3e50" align="center"><font color="#ffffff"><b>regions</b></font></td></tr>
+      <tr><td align="left">_id : ObjectId (PK)</td></tr>
+      <tr><td align="left">name : String</td></tr>
+      <tr><td align="left">description : String</td></tr>
+      <tr><td align="left">colors : [String] [HEX]</td></tr>
+      <tr><td align="left">temperature : String ['cold' | 'average' | 'hot']</td></tr>
+      <tr><td align="left">enemies : [String]</td></tr>
+      <tr><td align="left">imageUrl : String</td></tr>
+    </table>
+  >];
+
+  gameSessions [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="4">
+      <tr><td bgcolor="#2c3e50" align="center"><font color="#ffffff"><b>gameSessions</b></font></td></tr>
+      <tr><td align="left">_id : ObjectId (PK)</td></tr>
+      <tr><td align="left">userId : ObjectId (FK -&gt; users)</td></tr>
+      <tr><td align="left">mode : String ['boss' | 'item']</td></tr>
+      <tr><td align="left">score : Number</td></tr>
+      <tr><td align="left">guesses : [Object]</td></tr>
+      <tr><td align="left">createdAt : Date</td></tr>
+    </table>
+  >];
+
+  // Relationships
+  users -> progress [label="1 : N", dir=both, arrowhead=crow, arrowtail=none];
+  users -> comments [label="1 : N", dir=both, arrowhead=crow, arrowtail=none];
+  users -> gameSessions [label="1 : N", dir=both, arrowhead=crow, arrowtail=none];
+
+  progress -> entities [label="N : 1", dir=both, arrowhead=none, arrowtail=crow];
+  comments -> entities [label="N : 1", dir=both, arrowhead=none, arrowtail=crow];
+
+  entities -> regions [label="N : 1", dir=both, arrowhead=none, arrowtail=crow];
+  entities -> entities [label="requiredFor (N : N)", dir=both, arrowhead=crow, arrowtail=crow];
+}
