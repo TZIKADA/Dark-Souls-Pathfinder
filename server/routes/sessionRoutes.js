@@ -15,7 +15,11 @@ router.get("/mine", protect, mySessions);
 router.post(
     "/",
     protect,
-    [body("mode").isIn(["boss", "item"]), body("score").isInt({ min: 0 })],
+    [
+        body("mode").isIn(["boss", "item"]),
+        body("score").isInt({ min: 0 }),
+        body("streak").optional().isInt({ min: 0 }),
+    ],
     validate,
     createSession,
 );

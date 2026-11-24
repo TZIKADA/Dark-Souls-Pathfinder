@@ -12,6 +12,7 @@ const gameSessionSchema = new mongoose.Schema(
         },
         mode: { type: String, enum: ["boss", "item"], required: true },
         score: { type: Number, default: 0, min: 0 },
+        streak: { type: Number, default: 0, min: 0 },
         guesses: { type: [guessSchema], default: [] },
     },
     { timestamps: true },

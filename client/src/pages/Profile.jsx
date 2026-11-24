@@ -63,7 +63,8 @@ export default function Profile() {
                         <ul className="list">
                             {sessions.map((s) => (
                                 <li key={s._id}>
-                                    {s.mode} — {s.score} pts —{" "}
+                                    {s.mode} — {s.score} pts (streak:{" "}
+                                    {s.streak || 0}) —{" "}
                                     {new Date(s.createdAt).toLocaleString()}
                                 </li>
                             ))}
@@ -76,7 +77,8 @@ export default function Profile() {
                         <ol className="list">
                             {leaderboard.map((r) => (
                                 <li key={r.userId}>
-                                    {r.username}: {r.bestScore} pts ({r.games}{" "}
+                                    {r.username}: {r.bestScore} pts · best
+                                    streak: {r.bestStreak || 0} ({r.games}{" "}
                                     games)
                                 </li>
                             ))}
