@@ -1,62 +1,66 @@
-┌─────────────────────┐
-│       users         │
-├─────────────────────┤
-│ _id          ObjectId │
-│ username     String   │ unique
-│ email        String   │ unique
-│ password     String   │ hashed (bcrypt)
-│ role         String   │ 'user' | 'admin'
-│ createdAt    Date     │
-└─────────┬───────────┘
-          │ 1
-          │
-          │ N
-┌─────────▼───────────┐        ┌──────────────────────┐
-│      progress       │        │       comments       │
-├─────────────────────┤        ├──────────────────────┤
-│ _id          ObjectId│        │ _id          ObjectId│
-│ userId       ObjectId│──┐     │ userId       ObjectId│──┐
-│ entityId     ObjectId│  │     │ entityId     ObjectId│  │
-│ status       String  │  │     │ text         String  │  │
-│ notes        String  │  │     │ rating       Number  │  │
-│ updatedAt    Date    │  │     │ createdAt    Date    │  │
-└─────────────────────┘  │     └──────────────────────┘  │
-                         │                                │
-                         │  N                             │  N
-                         │                                │
-┌────────────────────────▼────────────────────────────────▼──────┐
-│                          entities                              │
-├────────────────────────────────────────────────────────────────┤
-│ _id           ObjectId                                         │
-│ name          String                                           │
-│ type          String   // 'boss' | 'shortcut' | 'key_item'     │
-│ regionId      ObjectId // ref: regions                         │
-│ description   String                                           │
-│ imageUrl      String                                           │
-│ requiredFor   [ObjectId] // refs to other entities (self)      │
-└────────────────────────────┬───────────────────────────────────┘
-                             │ N
-                             │
-                             │ 1
-┌────────────────────────────▼───────────────────────────────────┐
-│                          regions                               │
-├────────────────────────────────────────────────────────────────┤
-│ _id           ObjectId                                         │
-│ name          String                                           │
-│ description   String                                           │
-│ colors        [String]     // HEX                              │
-│ temperature   String       // 'cold' | 'average' | 'hot'       │
-│ enemies       [String]                                         │
-│ imageUrl      String                                           │
-└────────────────────────────────────────────────────────────────┘
+```mermaid
+erDiagram
+    users ||--o{ progress : "tracks"
+    users ||--o{ comments : "writes"
+    users ||--o{ gameSessions : "plays"
+    entities ||--o{ progress : "tracked in"
+    entities ||--o{ comments : "receives"
+    regions ||--o{ entities : "contains"
+    entities }o--o{ entities : "requiredFor"
 
-┌─────────────────────────────────────────┐
-│            gameSessions                 │
-├─────────────────────────────────────────┤
-│ _id           ObjectId                  │
-│ userId        ObjectId // ref: users    │
-│ mode          String   // 'boss'|'item' │
-│ score         Number                    │
-│ guesses       [Object]                  │
-│ createdAt     Date                      │
-└─────────────────────────────────────────┘
+    users {
+        ObjectId _id PK
+        String username
+        String email
+        String password
+        String role
+        Date createdAt
+    }
+
+    progress {
+        ObjectId _id PK
+        ObjectId userId FK
+        ObjectId entityId FK
+        String status
+        String notes
+        Date updatedAt
+    }
+
+    comments {
+        ObjectId _id PK
+        ObjectId userId FK
+        ObjectId entityId FK
+        String text
+        Number rating
+        Date createdAt
+    }
+
+    entities {
+        ObjectId _id PK
+        String name
+        String type
+        ObjectId regionId FK
+        String description
+        String imageUrl
+        ObjectId[] requiredFor FK
+    }
+
+    regions {
+        ObjectId _id PK
+        String name
+        String description
+        String[] colors
+        String temperature
+        String[] enemies
+        String imageUrl
+    }
+
+    gameSessions {
+        ObjectId _id PK
+        ObjectId userId FK
+        String mode
+        Number score
+        Object[] guesses
+        Date createdAt
+    }
+```
